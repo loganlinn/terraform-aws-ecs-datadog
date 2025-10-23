@@ -195,6 +195,10 @@ variable "dd_log_collection" {
         name  = string
         value = string
       })), [])
+      secrets = optional(list(object({
+        name      = string
+        valueFrom = string
+      })), [])
       log_router_health_check = optional(object({
         command      = optional(list(string))
         interval     = optional(number)

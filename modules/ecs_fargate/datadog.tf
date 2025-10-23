@@ -367,6 +367,7 @@ locals {
         user             = "0"
         mountPoints      = var.dd_log_collection.fluentbit_config.mountPoints
         environment      = local.dd_log_agent_env
+        secrets          = var.dd_log_collection.fluentbit_config.secrets != null ? var.dd_log_collection.fluentbit_config.secrets : []
         portMappings     = []
         systemControls   = []
         volumesFrom      = []
