@@ -89,6 +89,12 @@ variable "dd_site" {
   default     = "datadoghq.com"
 }
 
+variable "dd_log_level" {
+  description = "Datadog Agent log level"
+  type        = string
+  default     = null
+}
+
 variable "dd_environment" {
   description = "Datadog Agent container environment variables. Highest precedence and overwrites other environment variables defined by the module. For example, `dd_environment = [ { name = 'DD_VAR', value = 'DD_VAL' } ]`"
   type        = list(map(string))

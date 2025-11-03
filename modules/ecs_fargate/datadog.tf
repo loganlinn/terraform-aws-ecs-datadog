@@ -281,7 +281,10 @@ locals {
     }
   ] : []
 
-  dd_environment = var.dd_environment != null ? var.dd_environment : []
+  dd_environment = concat(
+    (var.dd_log_level != null ? [{name  = "DD_LOG_LEVEL" value = var.dd_log_level}] : []),
+    (var.dd_environment != null ? var.dd_environment : []),
+  )
 
   dd_agent_env = concat(
     local.base_env,
